@@ -1,0 +1,21 @@
+services:
+  - type: web
+    runtime: static
+    name: controle-total
+    repo: https://github.com/MatheusHort/controle-total-site
+    branch: main
+    buildCommand: echo pronto
+    staticPublishPath: site
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://zbbzaqpynygnsmnsmhxq.supabase.co wss://zbbzaqpynygnsmnsmhxq.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex
